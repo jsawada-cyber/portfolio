@@ -116,26 +116,26 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---- 作品詳細モーダル ---- */
   const projects = [
     {
-      title: "Task Manager App",
+      title: "家計簿アプリ",
       tag: "Web App",
       thumb: "thumb-1",
       img: "./image/AccountBook.png",
-      desc: "チームのタスク管理を効率化する Web アプリ。リアルタイム同期と直感的な UI で、メンバー間の進捗共有をスムーズにします。",
+      desc: "日々の支出入を簡単に登録し、内訳や推移をグラフで可視化した家計簿Webアプリ",
       features: [
-        "ドラッグ&ドロップでのタスク並び替え",
-        "Firebase によるリアルタイム同期",
-        "担当者・期限・ラベルでのフィルタリング",
-        "ダーク/ライトモード対応",
+        "カテゴリーごとに支出入の登録が可能",
+        "ユーザーをいくつも登録可能",
+        "カテゴリー登録することでカテゴリー単位での内訳を可視化",
+        "月毎の推移をグラフにて可視化",
       ],
       tech: ["Java", "Spring Boot", "HTML / CSS", "GitHub"],
-      repo: "#",
+      repo: "https://github.com/jsawada-cyber/kakeiboApp.git",
     },
     {
-      title: "Corporate Site",
-      tag: "Website",
+      title: "BLOG Site",
+      tag: "Web App",
       thumb: "thumb-2",
       img: "./image/Blog.png",
-      desc: "コーポレートサイトの企画・デザイン・実装を担当。スクロールアニメーションとレスポンシブ対応にこだわり、ブランドの世界観を表現しました。",
+      desc: "複数のユーザー使用を想定し、画像をサムネイルとして使用できるブログサイト。",
       features: [
         "Spring Boot による画面・機能の実装",
         "レスポンシブ対応の HTML / CSS コーディング",
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "分かりやすい画面遷移の設計",
       ],
       tech: ["Java", "Spring Boot", "HTML / CSS", "GitHub"],
-      repo: "#",
+      repo: "https://github.com/jsawada-cyber/Blog.git",
     },
   ];
 
