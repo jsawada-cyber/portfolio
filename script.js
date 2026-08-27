@@ -119,6 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Task Manager App",
       tag: "Web App",
       thumb: "thumb-1",
+      img: "./image/AccountBook.png",
       desc: "チームのタスク管理を効率化する Web アプリ。リアルタイム同期と直感的な UI で、メンバー間の進捗共有をスムーズにします。",
       features: [
         "ドラッグ&ドロップでのタスク並び替え",
@@ -127,13 +128,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "ダーク/ライトモード対応",
       ],
       tech: ["Java", "Spring Boot", "HTML / CSS", "GitHub"],
-      live: "#",
       repo: "#",
     },
     {
       title: "Corporate Site",
       tag: "Website",
       thumb: "thumb-2",
+      img: "./image/Blog.png",
       desc: "コーポレートサイトの企画・デザイン・実装を担当。スクロールアニメーションとレスポンシブ対応にこだわり、ブランドの世界観を表現しました。",
       features: [
         "Spring Boot による画面・機能の実装",
@@ -142,31 +143,38 @@ document.addEventListener("DOMContentLoaded", () => {
         "分かりやすい画面遷移の設計",
       ],
       tech: ["Java", "Spring Boot", "HTML / CSS", "GitHub"],
-      live: "#",
       repo: "#",
     },
   ];
 
   const modal = document.getElementById("modal");
   const mThumb = document.getElementById("modalThumb");
+  const mThumbImg = document.getElementById("modalThumbImg");
   const mTag = document.getElementById("modalTag");
   const mTitle = document.getElementById("modalTitle");
   const mDesc = document.getElementById("modalDesc");
   const mFeatures = document.getElementById("modalFeatures");
   const mTech = document.getElementById("modalTech");
-  const mLive = document.getElementById("modalLive");
   const mRepo = document.getElementById("modalRepo");
 
   function openModal(i) {
     const p = projects[i];
     if (!p) return;
     mThumb.className = "modal-thumb " + p.thumb;
+    if (p.img) {
+      mThumbImg.src = p.img;
+      mThumbImg.alt = p.title + " の画面";
+      mThumbImg.hidden = false;
+    } else {
+      mThumbImg.removeAttribute("src");
+      mThumbImg.alt = "";
+      mThumbImg.hidden = true;
+    }
     mTag.textContent = p.tag;
     mTitle.textContent = p.title;
     mDesc.textContent = p.desc;
     mFeatures.innerHTML = p.features.map((f) => `<li>${f}</li>`).join("");
     mTech.innerHTML = p.tech.map((t) => `<span>${t}</span>`).join("");
-    mLive.href = p.live;
     mRepo.href = p.repo;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
